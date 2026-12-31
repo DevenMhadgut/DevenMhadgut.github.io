@@ -1657,6 +1657,27 @@ footer a,footer a:hover{
     display: inline-block; /* Fixes centering */
 }
 
+/* Text brand mark for experience entries without a local logo */
+.company-mark {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 5px #008080;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #008080;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+}
+
+.company-mark:hover {
+    color: #008080;
+}
+
 /* Typography */
 .s-title {
     font-size: 1.1rem; /* Slightly smaller to fit better */
