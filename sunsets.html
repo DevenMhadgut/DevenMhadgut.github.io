@@ -63,15 +63,78 @@
 
     .gal-item .box {
       background-color: #f5f5f5;
+      height: auto;
+      overflow: visible;
     }
 
     .gal-item .box img {
+      display: block;
+      height: auto;
+      width: 100%;
       object-fit: contain;
       -o-object-fit: contain;
     }
 
     .gal-item .box .img-relative {
-      height: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .sunset-grid.row {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-rows: 1px;
+      column-gap: 6px;
+      row-gap: 0;
+      align-items: start;
+      margin-left: -3px;
+      margin-right: -3px;
+    }
+
+    .sunset-grid .gal-item {
+      overflow: visible;
+      padding: 3px;
+      width: auto;
+    }
+
+    .sunset-grid .col-md-8 {
+      grid-column: span 8;
+    }
+
+    .sunset-grid .col-md-6 {
+      grid-column: span 6;
+    }
+
+    .sunset-grid .col-md-4 {
+      grid-column: span 4;
+    }
+
+    .sunset-grid .box {
+      transition: transform 220ms ease, box-shadow 220ms ease, outline-color 220ms ease;
+      outline: 2px solid transparent;
+    }
+
+    .sunset-grid .gal-item:hover .box {
+      transform: translateY(-5px) scale(1.015);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      outline-color: #008080;
+      z-index: 5;
+    }
+
+    @media (max-width: 991px) {
+      .sunset-grid.row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .sunset-grid .gal-item {
+        grid-column: span 1 !important;
+      }
+    }
+
+    @media (max-width: 575px) {
+      .sunset-grid.row {
+        grid-template-columns: 1fr;
+      }
     }
 
     [data-bs-theme="dark"] .gal-item .box {
@@ -140,7 +203,7 @@
 
   <section class="blog-wrapper sect-pt4" id="blog">
     <div class="container gal-container">
-      <div class="row">
+      <div class="row sunset-grid">
         <!-- gallery-items-start -->
         <div class="col-md-8 col-sm-8 co-xs-12 gal-item">
           <div class="box">
@@ -934,6 +997,51 @@
     })
 
     $(document).ready(function(){
+      var $sunsetGrid = $('.sunset-grid');
+
+      function resizeMasonryItem(item) {
+        var grid = $sunsetGrid[0];
+        var box = item.querySelector('.box');
+        if (!grid || !box) {
+          return;
+        }
+        var gridStyle = window.getComputedStyle(grid);
+        var rowHeight = parseFloat(gridStyle.gridAutoRows) || 1;
+        var rowGap = parseFloat(gridStyle.rowGap) || 0;
+        var boxHeight = box.getBoundingClientRect().height;
+        var span = Math.ceil((boxHeight + 6 + rowGap) / (rowHeight + rowGap));
+        item.style.gridRowEnd = 'span ' + span;
+      }
+
+      function resizeAllMasonryItems() {
+        $sunsetGrid.find('.gal-item').each(function() {
+          resizeMasonryItem(this);
+        });
+      }
+
+      $sunsetGrid.find('.gal-item').each(function() {
+        var item = this;
+        var box = item.querySelector('.box');
+        var image = item.querySelector('img');
+        if (image) {
+          image.addEventListener('load', function() {
+            window.requestAnimationFrame(function() {
+              resizeMasonryItem(item);
+            });
+          });
+        }
+        if (window.ResizeObserver && box) {
+          var observer = new ResizeObserver(function() {
+            resizeMasonryItem(item);
+          });
+          observer.observe(box);
+        }
+      });
+
+      window.addEventListener('resize', resizeAllMasonryItems);
+      window.addEventListener('load', resizeAllMasonryItems);
+      window.requestAnimationFrame(resizeAllMasonryItems);
+
       $('a.img-relative[data-lightbox="gallery-sunsets"]').on('click.sunsetsLightbox', function(event) {
         event.preventDefault();
         event.stopImmediatePropagation();
