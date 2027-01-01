@@ -80,6 +80,17 @@
       overflow: visible;
     }
 
+    html.lb-disable-scrolling {
+      position: static !important;
+      height: auto !important;
+      width: auto !important;
+      overflow: hidden !important;
+    }
+
+    html.lb-disable-scrolling body {
+      overflow: hidden !important;
+    }
+
     .sunset-grid.row {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
