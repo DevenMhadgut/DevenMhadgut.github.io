@@ -255,6 +255,82 @@
     [data-bs-theme="light"] .navbar-b.navbar-trans .navbar-toggler span {
       background-color: #1B1B1B;
     }
+
+    #lightbox .lb-image {
+      border: 0 !important;
+      border-radius: 0 !important;
+    }
+
+    #lightbox .lb-outerContainer {
+      border-radius: 0 !important;
+      background: transparent !important;
+    }
+
+    #lightbox .lb-nav {
+      overflow: visible;
+    }
+
+    #lightbox .lb-prev,
+    #lightbox .lb-next {
+      background-image: none !important;
+      height: 72px !important;
+      opacity: 1 !important;
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 72px !important;
+      z-index: 10002;
+    }
+
+    #lightbox .lb-prev {
+      left: 0;
+    }
+
+    #lightbox .lb-next {
+      right: 0;
+    }
+
+    #lightbox .lb-prev::before,
+    #lightbox .lb-next::before {
+      border-color: #fff;
+      border-style: solid;
+      border-width: 0 4px 4px 0;
+      content: "";
+      height: 22px;
+      left: 50%;
+      position: absolute;
+      top: 50%;
+      width: 22px;
+    }
+
+    #lightbox .lb-prev::before {
+      transform: translate(-35%, -50%) rotate(135deg);
+    }
+
+    #lightbox .lb-next::before {
+      transform: translate(-65%, -50%) rotate(-45deg);
+    }
+
+    #lightbox .lb-prev:hover::before,
+    #lightbox .lb-next:hover::before {
+      border-color: #5eead4;
+    }
+
+    @media (max-width: 767px) {
+      #lightbox .lb-prev,
+      #lightbox .lb-next {
+        height: 54px !important;
+        width: 54px !important;
+      }
+
+      #lightbox .lb-prev {
+        left: 8px;
+      }
+
+      #lightbox .lb-next {
+        right: 8px;
+      }
+    }
   </style>
 </head>
 
@@ -1115,7 +1191,8 @@
       'fadeDuration': 300,
       'imageFadeDuration': 300,
       'disableScrolling': true,
-      'fitImagesInViewport': true
+      'fitImagesInViewport': true,
+      'maxWidth': window.innerWidth <= 767 ? window.innerWidth - 40 : window.innerWidth - 180
     })
 
     $(document).ready(function(){
