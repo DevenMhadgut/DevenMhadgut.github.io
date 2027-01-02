@@ -334,15 +334,78 @@ a:hover {
 #preloader:before {
   content: "";
   position: fixed;
-  top: calc(50% - 30px);
-  left: calc(50% - 30px);
-  border: 6px solid #f2f2f2;
-  border-top: 6px solid #008080;
+  top: calc(50% - 24px);
+  left: calc(50% - 24px);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .95) 0 2px, transparent 3px),
+    radial-gradient(circle at 68% 66%, rgba(255, 255, 255, .65) 0 3px, transparent 4px),
+    radial-gradient(circle at 42% 70%, rgba(20, 184, 166, .55) 0 5px, transparent 6px),
+    linear-gradient(145deg, #38bdf8, #0ea5e9 42%, #075985);
+  border: 2px solid rgba(255, 255, 255, .8);
   border-radius: 50%;
-  width: 60px;
-  height: 60px;
-  -webkit-animation: animate-preloader 1s linear infinite;
-  animation: animate-preloader 1s linear infinite;
+  box-shadow: 0 0 18px rgba(14, 165, 233, .45);
+  height: 48px;
+  width: 48px;
+  animation: earth-pulse 1.8s ease-in-out infinite;
+}
+
+.preloader-orbit {
+  border: 1px solid rgba(94, 234, 212, .55);
+  border-radius: 50%;
+  height: 92px;
+  left: calc(50% - 46px);
+  position: fixed;
+  top: calc(50% - 46px);
+  width: 92px;
+  animation: satellite-orbit 1.6s linear infinite;
+}
+
+.preloader-satellite {
+  background: #e2e8f0;
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(94, 234, 212, .75);
+  height: 7px;
+  position: absolute;
+  right: -7px;
+  top: 42px;
+  width: 13px;
+}
+
+.preloader-satellite::before,
+.preloader-satellite::after {
+  background: #14b8a6;
+  border: 1px solid #99f6e4;
+  content: "";
+  height: 10px;
+  position: absolute;
+  top: -2px;
+  width: 5px;
+}
+
+.preloader-satellite::before {
+  left: -7px;
+}
+
+.preloader-satellite::after {
+  right: -7px;
+}
+
+@keyframes earth-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes satellite-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @-webkit-keyframes animate-preloader {
