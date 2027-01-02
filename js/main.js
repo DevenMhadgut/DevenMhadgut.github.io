@@ -115,6 +115,26 @@
 	});
 
 	/* Experience Carousel */
-	
+
+	// Subtle scroll reveal for modernized cards and section headings.
+	if ('IntersectionObserver' in window) {
+		var revealTargets = $('.title-box, .service-box, .work-box, .card-blog, .pub-list li, .gal-item, .featured-project-card');
+		revealTargets.addClass('reveal-item');
+		$('html').addClass('reveal-ready');
+		var revealObserver = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				if (entry.isIntersecting) {
+					entry.target.classList.add('is-visible');
+					revealObserver.unobserve(entry.target);
+				}
+			});
+		}, {
+			rootMargin: '0px 0px -8% 0px',
+			threshold: 0.08
+		});
+		revealTargets.each(function () {
+			revealObserver.observe(this);
+		});
+	}
 
 })(jQuery);

@@ -134,6 +134,61 @@
       z-index: 5;
     }
 
+    .sunset-filter-bar {
+      align-items: center;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding: 0.85rem 1rem;
+    }
+
+    .sunset-filter-bar label {
+      color: #64748b;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .sunset-filter-bar select {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      color: #334155;
+      min-width: 170px;
+      padding: 0.45rem 2rem 0.45rem 0.8rem;
+    }
+
+    .sunset-caption {
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      color: #64748b;
+      font-size: 0.78rem;
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+    }
+
+    [data-bs-theme="dark"] .sunset-filter-bar {
+      background: #1f2937;
+      border-color: #374151;
+    }
+
+    [data-bs-theme="dark"] .sunset-filter-bar select {
+      background: #111827;
+      border-color: #4b5563;
+      color: #e5e7eb;
+    }
+
+    [data-bs-theme="dark"] .sunset-caption {
+      background: #111827;
+      border-color: #374151;
+      color: #9ca3af;
+    }
+
     @media (max-width: 991px) {
       .sunset-grid.row {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -224,6 +279,16 @@
 
   <section class="blog-wrapper sect-pt4" id="blog">
     <div class="container gal-container">
+      <div class="sunset-filter-bar" aria-label="Sunset gallery filters">
+        <label for="sunset-location-filter">Location</label>
+        <select id="sunset-location-filter">
+          <option value="all">All locations</option>
+        </select>
+        <label for="sunset-year-filter">Year</label>
+        <select id="sunset-year-filter">
+          <option value="all">All years</option>
+        </select>
+      </div>
       <div class="row sunset-grid">
         <!-- gallery-items-start -->
         <div class="col-md-8 col-sm-8 co-xs-12 gal-item">
@@ -1018,6 +1083,58 @@
 
     $(document).ready(function(){
       var $sunsetGrid = $('.sunset-grid');
+      var $locationFilter = $('#sunset-location-filter');
+      var $yearFilter = $('#sunset-year-filter');
+      var locations = {};
+      var years = {};
+
+      function yearFromFilename(filename) {
+        if (filename.indexOf('DSCN') === 0) {
+          return '2019';
+        }
+        if (filename.indexOf('IMG-20220201') === 0 || filename.indexOf('IMG-20220211') === 0 || filename.indexOf('IMG-20220403') === 0) {
+          return filename.substr(4, 4);
+        }
+        return filename.substr(0, 4);
+      }
+
+      $sunsetGrid.find('.gal-item').each(function() {
+        var item = this;
+        var anchor = item.querySelector('a[data-lightbox="gallery-sunsets"]');
+        var locationOverlay = item.querySelector('.location-overlay');
+        var filename = anchor ? anchor.getAttribute('href').split('/').pop() : '';
+        var location = locationOverlay ? locationOverlay.textContent.trim() : 'Location TBD';
+        var year = yearFromFilename(filename);
+        item.setAttribute('data-location', location);
+        item.setAttribute('data-year', year);
+        locations[location] = true;
+        years[year] = true;
+        var caption = document.createElement('div');
+        caption.className = 'sunset-caption';
+        caption.textContent = location + ' · ' + year;
+        item.querySelector('.box').appendChild(caption);
+      });
+
+      Object.keys(locations).sort().forEach(function(location) {
+        $locationFilter.append($('<option></option>').val(location).text(location));
+      });
+      Object.keys(years).sort().forEach(function(year) {
+        $yearFilter.append($('<option></option>').val(year).text(year));
+      });
+
+      function filterSunsets() {
+        var location = $locationFilter.val();
+        var year = $yearFilter.val();
+        $sunsetGrid.find('.gal-item').each(function() {
+          var locationMatch = location === 'all' || this.getAttribute('data-location') === location;
+          var yearMatch = year === 'all' || this.getAttribute('data-year') === year;
+          this.style.display = locationMatch && yearMatch ? '' : 'none';
+        });
+        window.requestAnimationFrame(resizeAllMasonryItems);
+      }
+
+      $locationFilter.on('change', filterSunsets);
+      $yearFilter.on('change', filterSunsets);
 
       function resizeMasonryItem(item) {
         var grid = $sunsetGrid[0];
