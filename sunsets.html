@@ -160,7 +160,31 @@
       border-radius: 999px;
       color: #334155;
       min-width: 170px;
-      padding: 0.45rem 2rem 0.45rem 0.8rem;
+      padding: 0.45rem 2.5rem 0.45rem 0.8rem;
+      -webkit-appearance: none;
+      appearance: none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, #008080 50%),
+        linear-gradient(135deg, #008080 50%, transparent 50%);
+      background-position:
+        calc(100% - 24px) 50%,
+        calc(100% - 15px) 50%;
+      background-repeat: no-repeat;
+      background-size:
+        9px 9px,
+        9px 9px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .sunset-filter-bar select:hover {
+      border-color: #008080;
+    }
+
+    .sunset-filter-bar select:focus {
+      border-color: #008080;
+      box-shadow: 0 0 0 3px rgba(0, 128, 128, .12);
+      outline: none;
     }
 
     .sunset-caption {
@@ -181,6 +205,16 @@
       background: #111827;
       border-color: #4b5563;
       color: #e5e7eb;
+      background-image:
+        linear-gradient(45deg, transparent 50%, #5eead4 50%),
+        linear-gradient(135deg, #5eead4 50%, transparent 50%);
+      background-position:
+        calc(100% - 24px) 50%,
+        calc(100% - 15px) 50%;
+      background-repeat: no-repeat;
+      background-size:
+        9px 9px,
+        9px 9px;
     }
 
     [data-bs-theme="dark"] .sunset-caption {
