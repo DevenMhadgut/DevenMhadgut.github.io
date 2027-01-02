@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
 /*
   Theme Name: DevFolio
   Theme URL: https://bootstrapmade.com/devfolio-bootstrap-portfolio-html-template/
@@ -1996,6 +1998,246 @@ p {
 
 .theme-toggle[aria-pressed="true"] .theme-toggle-thumb {
   transform: translateX(1.5rem);
+}
+
+/* Modern shared theme */
+:root {
+  --modern-bg: #f5f7fa;
+  --modern-surface: #ffffff;
+  --modern-text: #475569;
+  --modern-heading: #111827;
+  --modern-muted: #64748b;
+  --modern-border: #e2e8f0;
+  --modern-accent: #008080;
+  --modern-accent-soft: #dff4f2;
+  --modern-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+body {
+  background-color: var(--modern-bg);
+  color: var(--modern-text);
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.title-a,
+.title-left,
+.card-title,
+.s-title,
+.navbar-brand,
+.nav-link {
+  color: var(--modern-heading);
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.title-a {
+  font-weight: 700;
+}
+
+.subtitle-a,
+.lead,
+.card-description,
+.s-description,
+.pub-venue {
+  color: var(--modern-muted);
+  line-height: 1.65;
+}
+
+.lead {
+  font-size: 1.05rem;
+}
+
+a {
+  color: var(--modern-heading);
+}
+
+a:hover,
+.color-a,
+.pub-title a,
+.resume-box-link:hover .card-title {
+  color: var(--modern-accent);
+}
+
+.navbar-b.navbar-reduce .nav-link,
+.navbar-b.navbar-reduce .navbar-brand,
+.navbar-b.navbar-reduce .nav-link:hover,
+.navbar-b.navbar-reduce .show > .nav-link,
+.navbar-b.navbar-reduce .active > .nav-link,
+.navbar-b.navbar-reduce .nav-link.show,
+.navbar-b.navbar-reduce .nav-link.active {
+  color: var(--modern-accent);
+}
+
+.box-shadow-full,
+.service-box,
+.work-box,
+.card-blog,
+.post-box,
+.form-comments,
+.box-comments,
+.widget-sidebar,
+.resume-box-link .card-blog {
+  background-color: var(--modern-surface);
+  border: 1px solid var(--modern-border);
+  border-radius: 18px;
+  box-shadow: var(--modern-shadow);
+}
+
+.box-shadow-full {
+  overflow: hidden;
+}
+
+.service-box,
+.work-box,
+.card-blog,
+.resume-box-link .card-blog {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.service-box:hover,
+.work-box:hover,
+.card-blog:hover,
+.resume-box-link:hover .card-blog {
+  border-color: #b7d9d7;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+  transform: translateY(-4px);
+}
+
+.work-box,
+.card-blog,
+.resume-box-link .card-blog {
+  overflow: hidden;
+}
+
+.work-img,
+.card-img-top {
+  border-radius: 17px 17px 0 0;
+}
+
+.card-blog .card-body,
+.work-content,
+.service-box {
+  padding: 1.5rem;
+}
+
+.card-blog .card-category {
+  background-color: var(--modern-accent);
+  border-radius: 999px;
+  padding: 0 14px 5px;
+}
+
+.card-blog .card-title,
+.pub-title a {
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.pub-list li {
+  background-color: #f8fafc;
+  border: 1px solid var(--modern-border);
+  border-radius: 14px;
+  margin-bottom: 18px;
+  padding: 1.15rem 1.25rem;
+}
+
+.pub-title a {
+  font-size: 1.05rem;
+}
+
+.pub-venue {
+  font-style: normal;
+  margin-top: 0.35rem;
+}
+
+.theme-toggle {
+  color: var(--modern-accent);
+}
+
+.theme-toggle[aria-pressed="true"] .theme-toggle-track {
+  background-color: var(--modern-accent);
+}
+
+.btn-primary,
+.button {
+  border-radius: 999px;
+}
+
+footer {
+  font-family: "Manrope", "Segoe UI", sans-serif;
+}
+
+[data-bs-theme="dark"] body {
+  background-color: #111827;
+  color: #d1d5db;
+}
+
+[data-bs-theme="dark"] h1,
+[data-bs-theme="dark"] h2,
+[data-bs-theme="dark"] h3,
+[data-bs-theme="dark"] h4,
+[data-bs-theme="dark"] h5,
+[data-bs-theme="dark"] h6,
+[data-bs-theme="dark"] .title-a,
+[data-bs-theme="dark"] .title-left,
+[data-bs-theme="dark"] .card-title,
+[data-bs-theme="dark"] .s-title,
+[data-bs-theme="dark"] .navbar-brand,
+[data-bs-theme="dark"] .nav-link {
+  color: #f3f4f6;
+}
+
+[data-bs-theme="dark"] .box-shadow-full,
+[data-bs-theme="dark"] .service-box,
+[data-bs-theme="dark"] .work-box,
+[data-bs-theme="dark"] .card-blog,
+[data-bs-theme="dark"] .post-box,
+[data-bs-theme="dark"] .form-comments,
+[data-bs-theme="dark"] .box-comments,
+[data-bs-theme="dark"] .widget-sidebar,
+[data-bs-theme="dark"] .resume-box-link .card-blog {
+  background-color: #1f2937;
+  border-color: #374151;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
+}
+
+[data-bs-theme="dark"] .pub-list li {
+  background-color: #111827;
+  border-color: #374151;
+}
+
+[data-bs-theme="dark"] .subtitle-a,
+[data-bs-theme="dark"] .lead,
+[data-bs-theme="dark"] .card-description,
+[data-bs-theme="dark"] .s-description,
+[data-bs-theme="dark"] .pub-venue {
+  color: #9ca3af;
+}
+
+@media (max-width: 768px) {
+  .box-shadow-full,
+  .service-box,
+  .work-box,
+  .card-blog,
+  .post-box,
+  .form-comments,
+  .box-comments,
+  .widget-sidebar {
+    border-radius: 14px;
+  }
+
+  .card-blog .card-body,
+  .work-content,
+  .service-box {
+    padding: 1.25rem;
+  }
 }
 
 .theme-toggle[aria-pressed="true"] .theme-toggle-track i {
